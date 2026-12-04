@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Market Pulse · Powered by Coingecko API</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M6 22l5-6 5 3 4-8 6 6' fill='none' stroke='%2319e79a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#pulse" aria-label="Solana Market Pulse">
+    <span class="logo"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M4 20l6-7 5 4 5-9 8 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="brand-name">Solana Market <b>Pulse</b></span>
+  </a>
+  <nav class="tabs" id="tabs">
+    <button data-view="pulse" class="on">Pulse</button>
+    <button data-view="brief">Daily Brief</button>
+    <button data-view="wallet">Wallet</button>
+    <button data-view="api">Powered by</button>
+  </nav>
+  <div class="live"><span class="dot"></span><span id="updated">Loading…</span></div>
+</header>
+
+<main>
+<!-- ============ PULSE ============ -->
+<section id="view-pulse" class="view on">
+  <div class="stats">
+    <div class="card sol" id="c-sol"><div class="skel h"></div></div>
+    <div class="card" id="c-range"><div class="skel h"></div></div>
+    <div class="card" id="c-meme"><div class="skel h"></div></div>
+    <div class="card" id="c-eco"><div class="skel h"></div></div>
+  </div>
+  <div class="grid">
+    <div class="card table-card">
+      <div class="card-head">
+        <div class="seg" id="seg-main">
+          <button data-m="trending" class="on">Trending pools</button>
+          <button data-m="new">Newest pools</button>
+        </div>
+        <div class="seg small" id="seg-dur"><button data-d="1h">1h</button><button data-d="6h">6h</button><button data-d="24h" class="on">24h</button></div>
+      </div>
+      <div class="table-wrap" id="pools"></div>
+      <div class="chip foot" id="chip-table">/onchain/networks/solana/trending_pools</div>
+    </div>
+    <div class="right">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div class="chart-title" id="chart-title">Select a pool</div>
+          <div class="seg small" id="seg-tf"><button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h" class="on">1H</button><button data-tf="1d">1D</button></div>
+        </div>
+        <div class="chart-box"><canvas id="chart"></canvas><div class="chart-msg" id="chart-msg"></div></div>
+        <div class="chip foot" id="chip-chart">/onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}</div>
+      </div>
+      <div class="card detail" id="detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIEF ============ -->
+<section id="view-brief" class="view">
+  <div class="brief-grid">
+    <div class="card brief-left">
+      <div class="card-head"><h2>Daily brief</h2><span class="chip">rule-based · no predictions</span></div>
+      <p class="lead">One click turns live Coingecko data into a short factual market brief and a shareable 1200×675 card.</p>
+      <div class="actions">
+        <button class="btn primary" id="btn-brief">Generate daily brief</button>
+        <button class="btn" id="btn-copy" disabled>Copy text</button>
+        <a class="btn" id="btn-dl" aria-disabled="true">Download PNG card</a>
+      </div>
+      <ul class="brief-lines" id="brief-lines"><li class="empty">Press <b>Generate daily brief</b> to build today’s snapshot.</li></ul>
+      <div class="fine">Data: Coingecko API · Descriptive snapshot only. Not financial advice, no price predictions.</div>
+    </div>
+    <div class="card brief-right">
+      <div class="card-head"><h2>Shareable card</h2><span class="chip">1200 × 675 PNG</span></div>
+      <div class="card-preview" id="card-preview"><div class="empty">Your card will appear here</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WALLET ============ -->
+<section id="view-wallet" class="view">
+  <div class="card wallet-top">
+    <div class="card-head"><h2>Solana wallet lookup</h2><span class="chip">read-only · Solana RPC + Coingecko onchain prices</span></div>
+    <div class="wallet-form">
+      <input id="w-input" type="text" spellcheck="false" autocomplete="off" placeholder="Paste any Solana wallet address">
+      <button class="btn primary" id="w-go">Look up</button>
+      <button class="btn phantom" id="w-phantom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8a7 7 0 0 1 14 0v8l-3-2-2 2-2-2-2 2-2-2z"/><circle cx="10" cy="11" r=".8" fill="currentColor"/><circle cx="14" cy="11" r=".8" fill="currentColor"/></svg><span id="w-phantom-label">Connect Phantom</span></button>
+    </div>
+    <div class="ex">No wallet handy? Try a public address: <button id="w-example">GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ</button></div>
+    <div class="fine" id="w-note">Read-only. This app never asks you to sign or send a transaction — it only reads the public address. Values are estimates from Coingecko onchain prices; thinly traded tokens can be mispriced.</div>
+  </div>
+  <div id="w-result"></div>
+</section>
+
+<!-- ============ API ============ -->
+<section id="view-api" class="view">
+  <div class="api-grid">
+    <div class="card">
+      <div class="card-head"><h2>Powered by Coingecko API</h2><span class="chip" id="api-base">pro-api.coingecko.com/api/v3</span></div>
+      <p class="lead">Every number on screen comes from the endpoints below — nothing is mocked. All calls go through a local backend that keeps the API key private and caches for 60s.</p>
+      <table class="api-table" id="api-table"><thead><tr><th>Panel</th><th>Endpoint</th><th class="r">Calls</th><th class="r">Cache hits</th><th class="r">Last fetch</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Your first API call</h2><span class="chip">curl</span></div>
+      <pre class="code" id="curl">curl -s "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/trending_pools?duration=24h" \
+  -H "x-cg-pro-api-key: $COINGECKO_API_KEY"</pre>
+      <button class="btn" id="btn-copy-curl">Copy snippet</button>
+      <div class="fine">Set <code>COINGECKO_API_KEY</code> in your shell or <code>.env</code>. Never paste a real key into a post or a repo.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot-bar">
+  <span>Powered by <b>Coingecko API</b> · <a href="#api" id="foot-api">see endpoints per panel</a></span>
+  <span class="muted">Public market data, not financial advice. Built for the Coingecko × Superteam Long Tail hackathon.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
