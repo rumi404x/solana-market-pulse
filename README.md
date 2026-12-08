@@ -4,6 +4,8 @@
 
 A small, dark dashboard for **Solana**: one screen that shows what is moving on Solana DEXs, a daily brief with a shareable PNG card, and a read-only wallet view. Every market number comes from the **Coingecko API** (Pro / Analyst plan).
 
+**Live demo:** https://solana-market-pulse.vercel.app
+
 **Track:** Analytics, Data & Media · Coingecko × Superteam **Long Tail** hackathon
 
 > **Built during the hackathon window (1 to 15 Dec 2026).** No mock data anywhere: every number on screen comes from a live Coingecko endpoint, or, for wallet balances, the public Solana RPC.
