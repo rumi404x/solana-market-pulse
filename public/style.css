@@ -185,3 +185,8 @@ td { padding: 0 6px; }
 .api-table th:nth-child(1) { width: 22%; } .api-table th:nth-child(2) { width: 46%; } .api-table th:nth-child(3) { width: 8%; } .api-table th:nth-child(4) { width: 12%; } .api-table th:nth-child(5) { width: 12%; }
 .api-table td code { word-break: break-all; }
 .code { overflow-wrap: anywhere; }
+
+/* Coingecko attribution */
+a.cg-attr { color: var(--up); text-decoration: none; font-weight: 600; }
+a.cg-attr:hover { text-decoration: underline; }
+.attr-line { margin-top: 10px; }

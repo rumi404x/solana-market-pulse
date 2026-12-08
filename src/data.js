@@ -143,7 +143,7 @@ async function buildBrief() {
   lines.push(`Biggest 24h volume among trending pools: ${byVol.name} on ${byVol.dex} with ${compact(byVol.volume.h24)} traded and ${compact(byVol.liquidity)} liquidity.`);
   lines.push(`Across the ${trending.length} trending pools, ${upCount} are up over 24h and there were ${buys.toLocaleString('en-US')} buys vs ${sells.toLocaleString('en-US')} sells.`);
   if (notable) lines.push(`Newest notable pool: ${notable.name} on ${notable.dex}, created ${ago(notable.createdAt)}, with ${compact(notable.liquidity)} liquidity.`);
-  lines.push('Data: Coingecko API (Pro). Descriptive snapshot only, not financial advice.');
+  lines.push('Data by Coingecko API. Descriptive snapshot only, not financial advice.');
 
   return {
     date, generatedAt: new Date().toISOString(), text: lines.join('\n'), lines,

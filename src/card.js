@@ -100,7 +100,7 @@ async function renderCard(b) {
 
   // footer
   ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(60, 622); ctx.lineTo(W - 60, 622); ctx.stroke();
-  ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = '700 19px Inter'; ctx.fillText('Data: Coingecko API', 60, 648);
+  ctx.textAlign = 'left'; ctx.fillStyle = C.text; ctx.font = '700 19px Inter'; ctx.fillText('Data by Coingecko API', 60, 648);
   ctx.fillStyle = C.mute; ctx.font = '500 16px Inter'; ctx.textAlign = 'right';
   ctx.fillText('Snapshot of public market data. Not financial advice.  ·  Long Tail Hackathon build', W - 60, 648);
   return cv.toBuffer('image/png');

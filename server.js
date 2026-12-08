@@ -5,7 +5,8 @@ const { getStats, cg } = require('./src/coingecko');
 const D = require('./src/data');
 const { renderCard } = require('./src/card');
 
-if (!process.env.COINGECKO_API_KEY) { console.error('Missing COINGECKO_API_KEY. Copy .env.example to .env and add your own key.'); process.exit(1); }
+// Do not exit when the key is missing (Vercel runs this file as a function): /api/* returns a clear 500 instead, the page still loads.
+if (!process.env.COINGECKO_API_KEY) console.warn('COINGECKO_API_KEY is not set. Copy .env.example to .env and add your own key.');
 
 const app = express();
 app.disable('x-powered-by');
@@ -49,5 +50,9 @@ app.get('/api/meta', (req, res) => { res.set('Cache-Control', 'no-store'); res.j
 app.use(express.static(path.join(__dirname, 'public'), { etag: false, maxAge: 0 }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
-const PORT = Number(process.env.PORT) || 3000, HOST = process.env.HOST || '127.0.0.1';
-app.listen(PORT, HOST, () => console.log(`Solana Market Pulse running at http://${HOST}:${PORT}`));
+// Local: `npm start` listens on a port. On Vercel the platform calls the exported app, so no port is opened.
+if (require.main === module && !process.env.VERCEL) {
+  const PORT = Number(process.env.PORT) || 3000, HOST = process.env.HOST || '127.0.0.1';
+  app.listen(PORT, HOST, () => console.log(`Solana Market Pulse running at http://${HOST}:${PORT}`));
+}
+module.exports = app;
